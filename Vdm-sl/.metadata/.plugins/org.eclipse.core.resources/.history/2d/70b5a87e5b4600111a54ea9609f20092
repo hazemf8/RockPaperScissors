@@ -1,0 +1,125 @@
+module RockPaperScissors
+exports all
+
+definitions
+
+types
+  MoveStr = seq of char;
+
+state GameState of
+  game : Game
+init s == s = mk_Game(1, false, false, false, ["", ""], [0, 0], 1)
+end
+
+-- Game record
+Game :: id : int
+        p1went : bool
+        p2went : bool
+        ready : bool
+        moves : seq of MoveStr
+        wins  : seq of int
+        current_attacker : int
+inv mk_Game(-, -, -, -, m, w, -) == len m = 2 and len w = 2;
+
+functions
+
+  parseBase : MoveStr -> MoveStr
+  parseBase(m) ==
+    if exists i in set {1, ..., len m} & m(i) = ':'
+    then m(1, ..., i - 1)
+    else m;
+
+  parseArrow : MoveStr -> MoveStr
+  parseArrow(m) ==
+    if exists i in set {1, ..., len m} & m(i) = ':'
+    then m(i + 1, ..., len m)
+    else "";
+
+  hasArrow : MoveStr -> bool
+  hasArrow(m) ==
+    parseArrow(m) in set {"Up", "Down", "Left", "Right"};
+
+  validMove : MoveStr -> bool
+  validMove(m) ==
+    let base = parseBase(m) in
+      base in set {"Rock", "Paper", "Scissors"} and
+      (not hasArrow(m) or parseArrow(m) in set {"Up", "Down", "Left", "Right"});
+
+  outcome : MoveStr * MoveStr -> int
+  outcome(a, b) ==
+    if a = b then 0
+    elseif (a = "Rock" and b = "Scissors") or
+           (a = "Paper" and b = "Rock") or
+           (a = "Scissors" and b = "Paper")
+    then 1
+    else 2
+  pre a in set {"Rock", "Paper", "Scissors"} and
+      b in set {"Rock", "Paper", "Scissors"};
+
+operations
+
+  Connected : () ==> ()
+  Connected() ==
+    game.ready := true
+  pre not game.ready;
+
+  Play : int * MoveStr ==> ()
+  Play(player, move) ==
+    if player = 1 then (
+      game.p1went := true;
+      game.moves(1) := move
+    ) else (
+      game.p2went := true;
+      game.moves(2) := move
+    )
+  pre player in set {1, 2} and game.ready and
+      (player = 1 => not game.p1went) and
+      (player = 2 => not game.p2went) and
+      validMove(move);
+
+  Winner : int ==> int
+  Winner(gamemode) ==
+    if not BothWent() then return 0
+    else
+      let p1m = game.moves(1), p2m = game.moves(2) in
+        let base1 = parseBase(p1m), base2 = parseBase(p2m) in
+          let res = outcome(base1, base2) in
+            if res <> 0 then
+              let bonus = if gamemode = 1 and hasArrow(p1m) and hasArrow(p2m)
+                          then 2
+                          else 1
+              in
+                ( game.wins(res) := game.wins(res) + bonus;
+                  Reset();
+                  return res )
+            else
+              ( Reset();
+                return 0 )
+  pre BothWent();
+
+  Reset : () ==> ()
+  Reset() ==
+    ( game.p1went := false;
+      game.p2went := false;
+      game.moves := ["", ""] );
+
+  GetPlayerMoves : int ==> MoveStr
+  GetPlayerMoves(p) ==
+    return game.moves(p)
+  pre p in set {1, 2};
+
+  BothWent : () ==> bool
+  BothWent() ==
+    return game.p1went and game.p2went
+  post RESULT = (game.p1went and game.p2went);
+
+  Test : () ==> bool
+  Test() ==
+    ( Connected();
+      Play(1, "Rock:Up");
+      Play(2, "Scissors:Down");
+      let w = Winner(1) in
+        return w = 1 and game.wins(1) = 2 and game.wins(2) = 0
+    )
+
+end RockPaperScissors

@@ -1,0 +1,169 @@
+<traces>
+	<class name="GAME">
+		<trace name="T17_COMBINATORIAL_TWO_ROUNDS" testcount="81" filename="code.vdmsl" line="134" column="3" subset="1.0" reduction="NONE" seed="999">
+			<test no="1">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="1" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="2">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="2" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="3">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="3" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="4">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="4" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="5">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="5" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="6">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="6" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="7">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="7" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="8">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="8" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="9">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="9" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="10">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="10" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="11">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="11" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="12">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="12" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="13">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="13" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="14">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="14" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="15">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="15" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="16">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="16" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="17">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="17" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="18">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="18" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="19">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="19" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="20">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="20" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="21">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="21" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="22">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="22" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="23">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="23" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="24">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="24" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="25">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="25" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="26">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="26" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="27">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="27" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="28">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="28" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="29">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="29" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="30">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="30" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="31">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="31" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="32">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="32" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="33">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="33" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="34">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="34" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="35">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="35" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="36">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="36" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="37">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="37" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="38">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="38" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="39">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="39" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="40">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="40" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="41">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="41" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="42">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="42" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="43">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="43" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="44">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="44" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="45">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="45" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="46">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="46" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="47">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="47" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="48">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="48" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="49">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="49" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="50">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="50" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="51">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="51" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="52">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="52" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="53">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="53" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="54">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="54" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="55">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="55" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="56">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="56" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="57">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="57" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="58">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="58" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="59">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="59" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="60">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="60" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="61">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="61" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="62">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="62" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="63">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="63" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="64">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="64" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="65">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="65" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="66">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="66" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="67">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="67" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="68">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="68" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="69">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="69" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="70">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="70" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="71">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="71" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="72">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="72" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="73">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="73" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="74">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="74" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="75">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="75" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="76">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="76" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="77">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="77" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="78">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="78" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="79">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="79" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="80">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="80" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<test no="81">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); RESET(); PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="81" verdict="PASSED">() ; () ; () ; () ; ()</result>
+			<status verdict="PASSED" testcount="81" skippedcount="0" faildcount="0" inconclusivecount="0"></status>
+		</trace>
+	</class>
+</traces>

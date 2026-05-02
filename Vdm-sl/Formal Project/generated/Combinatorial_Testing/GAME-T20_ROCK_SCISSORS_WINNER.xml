@@ -1,0 +1,9 @@
+<traces>
+	<class name="GAME">
+		<trace name="T20_ROCK_SCISSORS_WINNER" testcount="1" filename="code.vdmsl" line="124" column="3" subset="1.0" reduction="NONE" seed="999">
+			<test no="1">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESOLVE_ROUND(); WINNER(1)</test>
+			<result no="1" verdict="PASSED">() ; () ; () ; 1</result>
+			<status verdict="PASSED" testcount="1" skippedcount="0" faildcount="0" inconclusivecount="0"></status>
+		</trace>
+	</class>
+</traces>

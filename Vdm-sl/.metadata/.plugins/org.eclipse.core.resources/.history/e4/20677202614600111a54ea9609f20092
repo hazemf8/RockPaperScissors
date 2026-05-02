@@ -1,0 +1,162 @@
+module GAME
+
+definitions
+
+types
+
+  Game ::
+    ID               : nat
+    p1WENT           : bool
+    p2WENT           : bool
+    ready            : bool
+    moves            : seq of seq of char
+    wins             : seq of nat
+    current_attacker : nat
+  inv g == g.current_attacker = 1 or g.current_attacker = 2;
+
+state Sigma of
+  game : Game
+init s == s = mk_Sigma(mk_Game(1, false, false, false, [], [0, 0], 1))
+end
+
+operations
+
+  PLAY : nat * seq of char ==> ()
+  PLAY(player, move) ==
+    game := mu(game,
+      moves            |-> game.moves ^ [move],
+      p1WENT           |-> (player = 1) or game.p1WENT,
+      p2WENT           |-> (player = 2) or game.p2WENT,
+      current_attacker |-> if player = 1 then 2 else 1)
+  pre player = 1 or player = 2;
+
+  WINNER : nat ==> nat
+  WINNER(-) ==
+    if   game.wins(1) > game.wins(2) then return 1
+    elseif game.wins(2) > game.wins(1) then return 2
+    else return 0
+  pre len game.wins >= 2;
+
+  RESET : () ==> ()
+  RESET() ==
+    game := mk_Game(game.ID, false, false, false, [], [0, 0], 1);
+
+  GET_PLAYER_MOVES : nat ==> seq of seq of char
+  GET_PLAYER_MOVES(p) ==
+    return [game.moves(i) | i in set inds game.moves
+                          & i mod 2 = if p = 1 then 1 else 0]
+  pre p = 1 or p = 2;
+
+  CONNECTED : () ==> bool
+  CONNECTED() ==
+    return game.ready;
+
+  BOTH_WENT : () ==> bool
+  BOTH_WENT() ==
+    return game.p1WENT and game.p2WENT;
+
+traces
+
+  -- Single player 1 move
+  T1_P1_MOVES:
+    PLAY(1, "rock");
+
+  -- Single player 2 move
+  T2_P2_MOVES:
+    PLAY(2, "scissors");
+
+  -- Both players take one turn each
+  T3_ONE_FULL_ROUND:
+    PLAY(1, "rock"); PLAY(2, "scissors");
+
+  -- Three full rounds in sequence
+  T4_THREE_ROUNDS:
+    PLAY(1, "rock"); PLAY(2, "scissors");
+    PLAY(1, "paper"); PLAY(2, "rock");
+    PLAY(1, "scissors"); PLAY(2, "paper");
+
+  -- Play then immediately reset
+  T5_PLAY_THEN_RESET:
+    PLAY(1, "rock"); PLAY(2, "paper"); RESET();
+
+  -- Reset on fresh game (no moves)
+  T6_RESET_FRESH:
+    RESET();
+
+  -- Play, reset, then play again
+  T7_RESET_REPLAY:
+    PLAY(1, "rock"); PLAY(2, "paper");
+    RESET();
+    PLAY(1, "scissors"); PLAY(2, "rock");
+
+  -- Check bothWENT before either player moves
+  T8_BOTH_WENT_BEFORE:
+    BOTH_WENT();
+
+  -- Check bothWENT after only player 1 moves
+  T9_BOTH_WENT_P1_ONLY:
+    PLAY(1, "rock"); BOTH_WENT();
+
+  -- Check bothWENT after both players move
+  T10_BOTH_WENT_AFTER:
+    PLAY(1, "rock"); PLAY(2, "scissors"); BOTH_WENT();
+
+  -- Check connected on fresh game
+  T11_CONNECTED_FRESH:
+    CONNECTED();
+
+  -- Get player 1 moves after one turn
+  T12_GET_P1_MOVES:
+    PLAY(1, "rock"); GET_PLAYER_MOVES(1);
+
+  -- Get player 2 moves after one turn
+  T13_GET_P2_MOVES:
+    PLAY(1, "rock"); PLAY(2, "scissors"); GET_PLAYER_MOVES(2);
+
+  -- Get both players moves after one round
+  T14_GET_BOTH_MOVES:
+    PLAY(1, "rock"); PLAY(2, "paper");
+    GET_PLAYER_MOVES(1); GET_PLAYER_MOVES(2);
+
+  -- Get moves then reset then get moves again
+  T15_GET_RESET_GET:
+    PLAY(1, "rock"); PLAY(2, "paper");
+    GET_PLAYER_MOVES(1);
+    RESET();
+    GET_PLAYER_MOVES(1);
+
+ -- Combinatorial: all 9 move pairs for one round
+  T16_COMBINATORIAL_ONE_ROUND:
+    let m1 in set {"rock", "paper", "scissors"},
+        m2 in set {"rock", "paper", "scissors"} in
+      PLAY(1, m1); PLAY(2, m2);
+
+  -- Combinatorial: two full rounds with all move combinations
+  T17_COMBINATORIAL_TWO_ROUNDS:
+    let m1 in set {"rock", "paper", "scissors"},
+        m2 in set {"rock", "paper", "scissors"} in
+      PLAY(1, m1); PLAY(2, m2);
+      RESET();
+      PLAY(1, m1); PLAY(2, m2);
+
+  -- Combinatorial: play any player with any move
+  T18_COMBINATORIAL_ANY_PLAYER:
+    let p in set {1, 2},
+        m  in set {"rock", "paper", "scissors"} in
+      PLAY(p, m);
+  -- Full round followed by bothWENT and get_player_moves
+  T19_ROUND_THEN_QUERIES:
+    PLAY(1, "rock"); PLAY(2, "scissors");
+    BOTH_WENT();
+    GET_PLAYER_MOVES(1);
+    GET_PLAYER_MOVES(2);
+
+  -- Play, reset, connected, bothWENT pipeline
+  T20_FULL_PIPELINE:
+    PLAY(1, "paper"); PLAY(2, "rock");
+    BOTH_WENT();
+    CONNECTED();
+    RESET();
+    BOTH_WENT();
+
+end GAME

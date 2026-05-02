@@ -1,0 +1,9 @@
+<traces>
+	<class name="GAME">
+		<trace name="trace10_WINNER2" testcount="1" filename="code.vdmsl" line="129" column="4" subset="1.0" reduction="NONE" seed="999">
+			<test no="1">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;); RESOLVE_ROUND(); WINNER(1)</test>
+			<result no="1" verdict="PASSED">() ; () ; () ; 2</result>
+			<status verdict="PASSED" testcount="1" skippedcount="0" faildcount="0" inconclusivecount="0"></status>
+		</trace>
+	</class>
+</traces>

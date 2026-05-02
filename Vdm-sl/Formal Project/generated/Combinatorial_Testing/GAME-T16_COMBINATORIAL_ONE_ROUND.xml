@@ -1,0 +1,25 @@
+<traces>
+	<class name="GAME">
+		<trace name="T16_COMBINATORIAL_ONE_ROUND" testcount="9" filename="code.vdmsl" line="129" column="3" subset="1.0" reduction="NONE" seed="999">
+			<test no="1">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="1" verdict="PASSED">() ; ()</result>
+			<test no="2">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="2" verdict="PASSED">() ; ()</result>
+			<test no="3">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;paper&amp;quot;)</test>
+			<result no="3" verdict="PASSED">() ; ()</result>
+			<test no="4">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="4" verdict="PASSED">() ; ()</result>
+			<test no="5">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="5" verdict="PASSED">() ; ()</result>
+			<test no="6">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;rock&amp;quot;)</test>
+			<result no="6" verdict="PASSED">() ; ()</result>
+			<test no="7">PLAY(1, &amp;quot;paper&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="7" verdict="PASSED">() ; ()</result>
+			<test no="8">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="8" verdict="PASSED">() ; ()</result>
+			<test no="9">PLAY(1, &amp;quot;scissors&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;)</test>
+			<result no="9" verdict="PASSED">() ; ()</result>
+			<status verdict="PASSED" testcount="9" skippedcount="0" faildcount="0" inconclusivecount="0"></status>
+		</trace>
+	</class>
+</traces>

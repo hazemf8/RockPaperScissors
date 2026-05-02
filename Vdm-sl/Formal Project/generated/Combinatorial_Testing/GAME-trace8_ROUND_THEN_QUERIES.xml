@@ -1,0 +1,9 @@
+<traces>
+	<class name="GAME">
+		<trace name="trace8_ROUND_THEN_QUERIES" testcount="1" filename="code.vdmsl" line="117" column="3" subset="1.0" reduction="NONE" seed="999">
+			<test no="1">PLAY(1, &amp;quot;rock&amp;quot;); PLAY(2, &amp;quot;scissors&amp;quot;); BOTH_WENT(); GET_PLAYER_MOVES(1); GET_PLAYER_MOVES(2)</test>
+			<result no="1" verdict="PASSED">() ; () ; true ; [&amp;quot;rock&amp;quot;] ; [&amp;quot;scissors&amp;quot;]</result>
+			<status verdict="PASSED" testcount="1" skippedcount="0" faildcount="0" inconclusivecount="0"></status>
+		</trace>
+	</class>
+</traces>

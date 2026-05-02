@@ -1,0 +1,9 @@
+<traces>
+	<class name="GAME">
+		<trace name="T8_BOTH_WENT_BEFORE" testcount="1" filename="code.vdmsl" line="93" column="3" subset="1.0" reduction="NONE" seed="999">
+			<test no="1">BOTH_WENT()</test>
+			<result no="1" verdict="PASSED">false</result>
+			<status verdict="PASSED" testcount="1" skippedcount="0" faildcount="0" inconclusivecount="0"></status>
+		</trace>
+	</class>
+</traces>

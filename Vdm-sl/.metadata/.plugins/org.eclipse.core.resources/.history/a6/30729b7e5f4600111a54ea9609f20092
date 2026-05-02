@@ -1,0 +1,219 @@
+module GAME
+
+definitions
+
+types
+
+  Game ::
+    ID               : nat
+    p1WENT           : bool
+    p2WENT           : bool
+    ready            : bool
+    moves            : seq of seq of char
+    wins             : seq of nat
+    current_attacker : nat
+  inv g == g.current_attacker = 1 or g.current_attacker = 2;
+
+functions
+
+  play : Game * nat * seq of char -> Game
+  play(g, player, move) ==
+    mu(g,
+      moves            |-> g.moves ^ [move],
+      p1WENT           |-> (player = 1) or g.p1WENT,
+      p2WENT           |-> (player = 2) or g.p2WENT,
+      current_attacker |-> if player = 1 then 2 else 1)
+  pre player = 1 or player = 2;
+
+  winner : Game * nat -> nat
+  winner(g, -) ==
+    if len g.wins < 2
+    then 0
+    elseif g.wins(1) > g.wins(2)
+    then 1
+    elseif g.wins(2) > g.wins(1)
+    then 2
+    else 0
+  pre len g.wins >= 2;
+
+  reset : Game -> Game
+  reset(g) ==
+    mk_Game(g.ID, false, false, false, [], [0, 0], 1);
+
+  get_player_moves : Game * nat -> seq of seq of char
+  get_player_moves(g, p) ==
+    [g.moves(i) | i in set inds g.moves
+                & i mod 2 = if p = 1 then 1 else 0]
+  pre p = 1 or p = 2;
+
+  connected : Game -> bool
+  connected(g) ==
+    g.ready;
+
+  bothWENT : Game -> bool
+  bothWENT(g) ==
+    g.p1WENT and g.p2WENT;
+
+end GAME
+
+
+module GAME_TESTS
+
+imports from GAME
+  types
+    Game;
+  functions
+    play       : GAME`Game * nat * seq of char -> GAME`Game;
+    winner     : GAME`Game * nat -> nat;
+    reset      : GAME`Game -> GAME`Game;
+    get_player_moves : GAME`Game * nat -> seq of seq of char;
+    connected  : GAME`Game -> bool;
+    bothWENT   : GAME`Game -> bool
+
+definitions
+
+values
+
+  baseGame : GAME`Game =
+    mk_GAME`Game(1, false, false, false, [], [0, 0], 1);
+
+  afterTwoMoves : GAME`Game =
+    GAME`play(GAME`play(baseGame, 1, "rock"), 2, "scissors");
+
+  p1Winning : GAME`Game =
+    mk_GAME`Game(2, true, true, true, [], [3, 1], 1);
+
+  p2Winning : GAME`Game =
+    mk_GAME`Game(3, true, true, true, [], [1, 4], 1);
+
+  drawGame : GAME`Game =
+    mk_GAME`Game(4, true, true, true, [], [2, 2], 1);
+
+  readyGame : GAME`Game =
+    mk_GAME`Game(5, false, false, true, [], [0, 0], 1);
+
+functions
+
+  test_play_p1WENT : () -> bool
+  test_play_p1WENT() ==
+    GAME`play(baseGame, 1, "rock").p1WENT = true;
+
+  test_play_p2WENT : () -> bool
+  test_play_p2WENT() ==
+    GAME`play(baseGame, 2, "paper").p2WENT = true;
+
+  test_play_move_appended : () -> bool
+  test_play_move_appended() ==
+    let g = GAME`play(baseGame, 1, "rock") in
+    len g.moves = 1 and g.moves(1) = "rock";
+
+  test_play_attacker_switches_to_2 : () -> bool
+  test_play_attacker_switches_to_2() ==
+    GAME`play(baseGame, 1, "rock").current_attacker = 2;
+
+  test_play_attacker_switches_to_1 : () -> bool
+  test_play_attacker_switches_to_1() ==
+    let g1 = GAME`play(baseGame, 1, "rock") in
+    GAME`play(g1, 2, "scissors").current_attacker = 1;
+
+  test_play_two_moves_length : () -> bool
+  test_play_two_moves_length() ==
+    len afterTwoMoves.moves = 2;
+
+  test_winner_p1 : () -> bool
+  test_winner_p1() ==
+    GAME`winner(p1Winning, 0) = 1;
+
+  test_winner_p2 : () -> bool
+  test_winner_p2() ==
+    GAME`winner(p2Winning, 0) = 2;
+
+  test_winner_draw : () -> bool
+  test_winner_draw() ==
+    GAME`winner(drawGame, 0) = 0;
+
+  test_reset_ID_preserved : () -> bool
+  test_reset_ID_preserved() ==
+    GAME`reset(p1Winning).ID = p1Winning.ID;
+
+  test_reset_p1WENT_false : () -> bool
+  test_reset_p1WENT_false() ==
+    GAME`reset(p1Winning).p1WENT = false;
+
+  test_reset_p2WENT_false : () -> bool
+  test_reset_p2WENT_false() ==
+    GAME`reset(p1Winning).p2WENT = false;
+
+  test_reset_moves_empty : () -> bool
+  test_reset_moves_empty() ==
+    GAME`reset(afterTwoMoves).moves = [];
+
+  test_reset_wins_zeroed : () -> bool
+  test_reset_wins_zeroed() ==
+    let g = GAME`reset(p1Winning) in
+    g.wins(1) = 0 and g.wins(2) = 0;
+
+  test_reset_attacker_is_1 : () -> bool
+  test_reset_attacker_is_1() ==
+    GAME`reset(p1Winning).current_attacker = 1;
+
+  test_get_p1_moves : () -> bool
+  test_get_p1_moves() ==
+    GAME`get_player_moves(afterTwoMoves, 1) = ["rock"];
+
+  test_get_p2_moves : () -> bool
+  test_get_p2_moves() ==
+    GAME`get_player_moves(afterTwoMoves, 2) = ["scissors"];
+
+  test_get_moves_empty : () -> bool
+  test_get_moves_empty() ==
+    GAME`get_player_moves(baseGame, 1) = [];
+
+  test_connected_true : () -> bool
+  test_connected_true() ==
+    GAME`connected(readyGame) = true;
+
+  test_connected_false : () -> bool
+  test_connected_false() ==
+    GAME`connected(baseGame) = false;
+
+  test_bothWENT_true : () -> bool
+  test_bothWENT_true() ==
+    GAME`bothWENT(p1Winning) = true;
+
+  test_bothWENT_only_p1 : () -> bool
+  test_bothWENT_only_p1() ==
+    let g = GAME`play(baseGame, 1, "rock") in
+    GAME`bothWENT(g) = false;
+
+  test_bothWENT_false_on_base : () -> bool
+  test_bothWENT_false_on_base() ==
+    GAME`bothWENT(baseGame) = false;
+
+  run_all_tests : () -> bool
+  run_all_tests() ==
+    test_play_p1WENT()                 and
+    test_play_p2WENT()                 and
+    test_play_move_appended()          and
+    test_play_attacker_switches_to_2() and
+    test_play_attacker_switches_to_1() and
+    test_play_two_moves_length()       and
+    test_winner_p1()                   and
+    test_winner_p2()                   and
+    test_winner_draw()                 and
+    test_reset_ID_preserved()          and
+    test_reset_p1WENT_false()          and
+    test_reset_p2WENT_false()          and
+    test_reset_moves_empty()           and
+    test_reset_wins_zeroed()           and
+    test_reset_attacker_is_1()         and
+    test_get_p1_moves()                and
+    test_get_p2_moves()                and
+    test_get_moves_empty()             and
+    test_connected_true()              and
+    test_connected_false()             and
+    test_bothWENT_true()               and
+    test_bothWENT_only_p1()            and
+    test_bothWENT_false_on_base();
+
+end GAME_TESTS
